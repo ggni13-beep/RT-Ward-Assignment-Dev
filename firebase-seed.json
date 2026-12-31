@@ -1,0 +1,22 @@
+{
+  "areas/W1": {
+    "area_code": "W1",
+    "floors": "14F",
+    "staff_codes": []
+  },
+  "areas/W2": {
+    "area_code": "W2",
+    "floors": "7F、8F、9F",
+    "staff_codes": []
+  },
+  "areas/W3": {
+    "area_code": "W3",
+    "floors": "5F、6F、11F、13F",
+    "staff_codes": []
+  },
+  "areas/W4": {
+    "area_code": "W4",
+    "floors": "西址、12F、15F",
+    "staff_codes": []
+  }
+}
