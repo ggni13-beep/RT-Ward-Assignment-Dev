@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 公開讀取四個病房區域；只有 /admins/{uid} 存在且 enabled=true 的登入帳號可寫入。
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+    }
+
+    match /areas/{areaId} {
+      allow read: if areaId in ['W1', 'W2', 'W3', 'W4'];
+      allow create, update: if isAdmin()
+        && areaId in ['W1', 'W2', 'W3', 'W4']
+        && request.resource.data.area_code == areaId
+        && request.resource.data.staff_codes is list
+        && request.resource.data.staff_codes.size() <= 20;
+      allow delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.actor_uid == request.auth.uid
+        && request.resource.data.area_code in ['W1', 'W2', 'W3', 'W4'];
+      allow update, delete: if false;
+    }
+
+    // 管理者名單不得由前端讀取或修改；由 Firebase Console 管理。
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+  }
+}
