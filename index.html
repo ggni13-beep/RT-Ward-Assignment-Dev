@@ -26,7 +26,33 @@
     .row input{flex:1;min-width:180px}.hint{font-size:.8rem;color:#65778a;line-height:1.55;margin:9px 0 0}
     .error{color:#a83c3c;font-size:.84rem;margin-top:9px;white-space:pre-wrap}
     footer{text-align:center;color:#8391a0;font-size:.75rem;padding:18px}
-    @media(max-width:520px){header{padding:18px 15px}.card{padding:15px}.row button{flex:1}}
+    /* Mobile-first layout: comfortable touch targets and stacked controls on phones. */
+    button,.row input,.row select{min-height:44px}
+    button{touch-action:manipulation}
+    @media(max-width:640px){
+      header{padding:16px 15px}
+      header h1{font-size:1.18rem}
+      main{width:100%;margin:12px auto;padding:0 12px 28px}
+      .toolbar{align-items:stretch;gap:10px;margin-bottom:12px}
+      .toolbar .status{display:flex;align-items:center;min-height:44px}
+      .toolbar #adminToggle{width:100%}
+      .cards{grid-template-columns:minmax(0,1fr);gap:10px}
+      .card{padding:15px;border-radius:12px}
+      .card h2{font-size:1.12rem}
+      .floors{font-size:.92rem;line-height:1.5}
+      .codes{gap:8px}
+      .code{padding:8px 12px;font-size:.95rem}
+      .admin{margin-top:12px;padding:14px;border-radius:12px}
+      .admin .row{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:12px 0}
+      .admin .row select,.admin .row input,.admin .row button{width:100%;min-width:0;flex:initial}
+      .admin button{width:100%}
+      .hint{font-size:.84rem}
+      footer{padding:16px 12px}
+    }
+    @media(min-width:641px) and (max-width:900px){
+      main{padding-left:18px;padding-right:18px}
+      .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
   </style>
 </head>
 <body>
